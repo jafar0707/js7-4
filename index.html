@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Document</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+</head>
+<body>
+
+  <div class="charts">
+    
+    <div class="chart-container">
+      <canvas id="barChart"></canvas>
+      <div class="controls">
+        <select id="barSelect">
+          <option value="0">A</option>
+          <option value="1">B</option>
+          <option value="2">C</option>
+          <option value="3">D</option>
+          <option value="4">E</option>
+          <option value="5">F</option>
+        </select>
+              </div>
+    </div>
+
+    
+    
+
+    
+    <div class="chart-container">
+      <canvas id="pieChart"></canvas>
+      <div class="controls">
+        <select id="pieSelect">
+          <option value="0">A</option>
+          <option value="1">B</option>
+          <option value="2">C</option>
+          <option value="3">D</option>
+        </select>
+       
+      </div>
+    </div>
+  </div>
+
+  <script>
+    
+    const barData = [12, 19, 3, 5, 2, 3];
+    const lineData = [5, 10, 15, 20, 25, 30];
+    const pieData = [10, 20, 30, 40];
+
+    
+    const barChart = new Chart(document.getElementById('barChart'), {
+      type: 'bar',
+      data: {
+        labels: ['A','B','C','D','E','F'],
+        datasets: [{ label: 'Bar Dataset', data: [...barData], backgroundColor: '#74b9ff' }]
+      }
+    });
+
+    const pieChart = new Chart(document.getElementById('pieChart'), {
+      type: 'pie',
+      data: {
+        labels: ['A','B','C','D'],
+        datasets: [{ data: [...pieData], backgroundColor: ['#ff7675','#74b9ff','#ffeaa7','#55efc4'] }]
+      }
+    });
+
+    
+    const chartMap = {
+      bar: { chart: barChart, original: barData },
+      pie: { chart: pieChart, original: pieData }
+    };
+
+    function applyPercent(type) {
+      const chartObj = chartMap[type];
+      const chart = chartObj.chart;
+      const original = chartObj.original;
+
+      const select = document.getElementById(type + 'Select');
+      const input = document.getElementById(type + 'Input');
+
+      const index = parseInt(select.value);
+      let percent = input.value.trim();
+
+      
+      if (percent.endsWith('%')) {
+        percent = parseFloat(percent.slice(0, -1));
+      } else {
+        percent = parseFloat(percent);
+      }
+
+      if (isNaN(percent) || percent < 1) percent = 1;
+      if (percent > 100) percent = 100;
+
+      
+      chart.data.datasets[0].data[index] = original[index] * (percent / 100);
+      chart.update();
+
+      input.value = percent + "%";
+    }
+  </script>
+
+</body>
+</html>

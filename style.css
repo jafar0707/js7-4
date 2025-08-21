@@ -1,0 +1,51 @@
+body {
+    background: #bcd6ff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    gap: 30px;
+  }
+  .charts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+  }
+  .chart-container {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 360px;
+  }
+  canvas {
+    margin-bottom: 15px;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  select, input, button {
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  input {
+    width: 70px;
+    text-align: center;
+  }
+  button {
+    background: #4e73df;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #3759c7;
+  }
